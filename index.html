@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CyberShield Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        body {
+            background-color: #0f172a;
+            color: white;
+            text-align: center;
+        }
+
+        h2 {
+            color: cyan;
+            margin-top: 30px;
+        }
+
+        .box {
+            border: 1px solid gray;
+            padding: 20px;
+            margin: 20px auto;
+            width: 60%;
+            border-radius: 10px;
+            background-color: #1e293b;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 style="color:lime;">CyberShield Security Dashboard</h1>
+
+    <a href="#">Home</a> |
+    <a href="#">Alerts</a> |
+    <a href="#">Login</a>
+
+    <hr>
+
+    <img src="https://via.placeholder.com/400x200">
+
+    <!-- FEATURES -->
+    <div class="box">
+        <h2>Security Features</h2>
+        <ul style="list-style:none;">
+            <li>Password Strength Checker</li>
+            <li>Leak Detection Alerts</li>
+            <li>Account Protection Tips</li>
+        </ul>
+    </div>
+
+    <!-- TABLE -->
+    <div class="box">
+        <h2>Recent Threat Alerts</h2>
+        <table border="1" width="100%">
+            <tr>
+                <th>ID</th>
+                <th>Threat Type</th>
+                <th>Risk Level</th>
+            </tr>
+
+            <tr>
+                <td>1</td>
+                <td>Password Leak</td>
+                <td>High</td>
+            </tr>
+
+            <tr>
+                <td>2</td>
+                <td>Suspicious Login</td>
+                <td>Medium</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- PASSWORD CHECKER -->
+    <div class="box">
+        <h2>Password Strength Checker</h2>
+        <input type="password" id="checkPassword" placeholder="Enter password" onkeyup="checkStrength()">
+        <p id="strength"></p>
+    </div>
+
+    <!-- ALERT SYSTEM -->
+    <div class="box">
+        <h2>Threat Detection</h2>
+        <button onclick="generateAlert()">Scan for Threats</button>
+        <p id="alertBox"></p>
+
+        <button onclick="secureAccount()">Secure Account</button>
+        <button onclick="enable2FA()">Enable 2FA</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="box">
+        <h2>User Login</h2>
+
+        <form action="/cybershield/add_user.php" method="POST" onsubmit="return validateForm()">
+            <input type="text" id="name" name="name" placeholder="Enter Name"><br>
+	    <input type="text" id="email" name="email" placeholder="Enter Email"><br>
+	    <input type="password" id="password" name="password" placeholder="Enter Password"><br>
+
+            <input type="submit" value="Login">
+        </form>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        function validateForm() {
+            var name = document.getElementById("name").value;
+            var email = document.getElementById("email").value;
+            var password = document.getElementById("password").value;
+
+            if (name == "" || email == "" || password == "") {
+                alert("All fields are required!");
+                return false;
+            }
+
+            if (password.length < 6) {
+                alert("Password too weak!");
+                return false;
+            }
+
+            alert("Login Successful!");
+            return true;
+        }
+
+        function checkStrength() {
+            var pass = document.getElementById("checkPassword").value;
+            var strengthText = document.getElementById("strength");
+
+            if (pass.length < 5) {
+                strengthText.innerHTML = "Weak Password";
+                strengthText.style.color = "red";
+            }
+            else if (pass.length < 8) {
+                strengthText.innerHTML = "Medium Strength";
+                strengthText.style.color = "orange";
+            }
+            else {
+                strengthText.innerHTML = "Strong Password";
+                strengthText.style.color = "green";
+            }
+        }
+
+        function generateAlert() {
+            var alerts = [
+                "⚠️ Possible Password Leak Detected!",
+                "⚠️ Suspicious Login Attempt!",
+                "⚠️ Data Breach Risk Found!"
+            ];
+
+            var random = alerts[Math.floor(Math.random() * alerts.length)];
+            document.getElementById("alertBox").innerHTML = random;
+        }
+
+        function secureAccount() {
+            alert("Redirecting to secure account settings...");
+        }
+
+        function enable2FA() {
+            alert("2FA Enabled Successfully!");
+        }
+    </script>
+
+</body>
+</html>
